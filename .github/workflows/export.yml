@@ -119,4 +119,4 @@ jobs:
       - name: deploy gh-pages artifact
         if: github.event_name != 'schedule' || steps.autocommit.outputs.changes_detected == 'true'
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
