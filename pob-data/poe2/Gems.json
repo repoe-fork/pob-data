@@ -4493,6 +4493,30 @@
     },
     "variantId":"CorpseConservationSupport"
   },
+  "Metadata/Items/Gems/SkillGemCorpsewadeCorpseCloud":{
+    "Tier":0,
+    "additionalStatSet1":"CorpsewadeCorpseCloudExplosionPlayer",
+    "baseTypeName":"Decompose",
+    "gameId":"Metadata/Items/Gems/SkillGemCorpsewadeCorpseCloud",
+    "gemType":"Spell",
+    "grantedEffectId":"CorpsewadeCorpseCloudPlayer",
+    "name":"Decompose",
+    "naturalMaxLevel":20,
+    "reqDex":0,
+    "reqInt":0,
+    "reqStr":0,
+    "tagString":"AoE, Trigger, Fire, Chaos, Duration",
+    "tags":{
+      "area":true,
+      "chaos":true,
+      "duration":true,
+      "fire":true,
+      "grants_active_skill":true,
+      "spell":true,
+      "trigger":true
+    },
+    "variantId":"CorpsewadeCorpseCloud"
+  },
   "Metadata/Items/Gems/SkillGemCorrosion":{
     "Tier":1,
     "gameId":"Metadata/Items/Gems/SupportGemCorrosion",
@@ -6287,6 +6311,31 @@
       "trigger":true
     },
     "variantId":"EmpoweredSparksSupport"
+  },
+  "Metadata/Items/Gems/SkillGemEmpoweredSparksSupportTwo":{
+    "Tier":4,
+    "additionalGrantedEffectId1":"TriggeredSparkEmpowerPlayer",
+    "additionalGrantedEffectId2":"TriggeredEmpoweredSparkPlayerTwo",
+    "gameId":"Metadata/Items/Gems/SupportGemEmpoweredSparksTwo",
+    "gemFamily":"Empowered Sparks",
+    "gemType":"Support",
+    "grantedEffectDisplayOrder":[1,2],
+    "grantedEffectId":"SupportEmpoweredSparksPlayer",
+    "name":"Empowered Sparks II",
+    "naturalMaxLevel":1,
+    "reqDex":0,
+    "reqInt":100,
+    "reqStr":0,
+    "tagString":"Projectile, Trigger, Lightning, Duration",
+    "tags":{
+      "duration":true,
+      "grants_active_skill":true,
+      "lightning":true,
+      "projectile":true,
+      "support":true,
+      "trigger":true
+    },
+    "variantId":"EmpoweredSparksSupportTwo"
   },
   "Metadata/Items/Gems/SkillGemEncroachingGroundSupport":{
     "Tier":2,
@@ -18641,6 +18690,59 @@
       "trigger":true
     },
     "variantId":"UniqueBreachLightningBolt"
+  },
+  "Metadata/Items/Gems/SkillGemUniqueDuskVigilTriggeredBlazingCluster":{
+    "Tier":0,
+    "additionalStatSet1":"EmberFusilladeExplosionPlayer",
+    "additionalStatSet2":"EmberFusilladeBeamPlayer",
+    "baseTypeName":"Ember Fusillade",
+    "gameId":"Metadata/Items/Gem/SkillGemUniqueDuskVigilTriggeredBlazingCluster",
+    "gemType":"Spell",
+    "grantedEffectId":"UniqueDuskVigilTriggeredBlazingClusterPlayer",
+    "name":"Ember Fusillade",
+    "naturalMaxLevel":20,
+    "reqDex":0,
+    "reqInt":100,
+    "reqStr":0,
+    "tagString":"AoE, Projectile, Trigger, Fire, Duration, Repeatable",
+    "tags":{
+      "area":true,
+      "duration":true,
+      "fire":true,
+      "grants_active_skill":true,
+      "intelligence":true,
+      "projectile":true,
+      "repeatable":true,
+      "spell":true,
+      "trigger":true
+    },
+    "variantId":"UniqueDuskVigilTriggeredBlazingCluster"
+  },
+  "Metadata/Items/Gems/SkillGemUniqueEarthboundTriggeredSpark":{
+    "Tier":0,
+    "additionalStatSet1":"UniqueEarthboundTriggeredSparkColdInfusedPlayer",
+    "baseTypeName":"Spark",
+    "gameId":"Metadata/Items/Gem/SkillGemUniqueEarthboundTriggeredSpark",
+    "gemType":"Spell",
+    "grantedEffectId":"UniqueEarthboundTriggeredSparkPlayer",
+    "name":"Spark",
+    "naturalMaxLevel":20,
+    "reqDex":0,
+    "reqInt":100,
+    "reqStr":0,
+    "tagString":"Projectile, Trigger, Lightning, Cold, Duration, Repeatable",
+    "tags":{
+      "cold":true,
+      "duration":true,
+      "grants_active_skill":true,
+      "intelligence":true,
+      "lightning":true,
+      "projectile":true,
+      "repeatable":true,
+      "spell":true,
+      "trigger":true
+    },
+    "variantId":"UniqueEarthboundTriggeredSpark"
   },
   "Metadata/Items/Gems/SkillGemUnleash":{
     "Tier":0,

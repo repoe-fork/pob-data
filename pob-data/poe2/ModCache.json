@@ -133,7 +133,13 @@
         "type":"BASE",
         "value":0.15
       }]],
-  "+0.2 metres to Dodge Roll distance":[[]," metres to Dodge Roll distance "],
+  "+0.2 metres to Dodge Roll distance":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"DodgeRollDistance",
+        "type":"BASE",
+        "value":0.2
+      }]],
   "+0.2 metres to Melee Strike Range":[[{
         "flags":0,
         "keywordFlags":0,
@@ -221,22 +227,17 @@
           "var":"Unarmed"
         }
       }]],
-  "+0.5 metres to Dodge Roll distance while Surrounded":[[]," metres to Dodge Roll distance  "],
-  "+0.5 metres to Dodge Roll distance while Surrounded 10% increased Movement Speed while Surrounded":[[{
+  "+0.5 metres to Dodge Roll distance while Surrounded":[[{
         "flags":0,
         "keywordFlags":0,
-        "name":"MovementSpeed",
+        "name":"DodgeRollDistance",
         "type":"BASE",
         "value":0.5,
         "1":{
           "type":"Condition",
           "var":"Surrounded"
-        },
-        "2":{
-          "type":"Condition",
-          "var":"Surrounded"
         }
-      }]," metres to Dodge Roll distance  10% increased   "],
+      }]],
   "+0.5% to Thorns Critical Hit Chance per 50 Tribute":[[{
         "flags":32,
         "keywordFlags":0,
@@ -345,18 +346,13 @@
         "value":1
       }]],
   "+1 maximum stacks of Puppet Master":[[]," maximum stacks of Puppet Master "],
-  "+1 metre to Dodge Roll distance":[[]," metre to Dodge Roll distance "],
-  "+1 metre to Dodge Roll distance 50% increased Evasion Rating if you've Dodge Rolled Recently":[[{
+  "+1 metre to Dodge Roll distance":[[{
         "flags":0,
         "keywordFlags":0,
-        "name":"Evasion",
+        "name":"DodgeRollDistance",
         "type":"BASE",
-        "value":1,
-        "1":{
-          "type":"Condition",
-          "var":"DodgeRolledRecently"
-        }
-      }]," metre to Dodge Roll distance 50% increased   "],
+        "value":1
+      }]],
   "+1 second to Summon Skeleton Cooldown":[[]," second to Summon  Cooldown "],
   "+1 to Armour per Strength":[[{
         "flags":0,
@@ -1549,40 +1545,22 @@
         "keywordFlags":0,
         "name":"ColdResist",
         "type":"BASE",
-        "value":10
+        "value":10,
+        "1":{
+          "type":"Multiplier",
+          "var":"FireResistModItem"
+        }
       },{
         "flags":0,
         "keywordFlags":0,
         "name":"LightningResist",
         "type":"BASE",
-        "value":10
-      }],"  per Equipped Item with a Fire Resistance Modifier "],
-  "+10% to Cold and Lightning Resistances per Equipped Item with a Fire Resistance Modifier +15% to Cold and Lightning Resistances per Equipped Item with a Fire Resistance Modifier":[[{
-        "flags":0,
-        "keywordFlags":0,
-        "name":"ColdResist",
-        "type":"BASE",
-        "value":10
-      },{
-        "flags":0,
-        "keywordFlags":0,
-        "name":"LightningResist",
-        "type":"BASE",
-        "value":10
-      }],"  per Equipped Item with a Fire Resistance Modifier +15% to Cold and Lightning Resistances per Equipped Item with a Fire Resistance Modifier "],
-  "+10% to Cold and Lightning Resistances per Equipped Item with a Fire Resistance Modifier Fire Resistance is unaffected by Area Penalties":[[{
-        "flags":512,
-        "keywordFlags":0,
-        "name":"ColdResist",
-        "type":"BASE",
-        "value":10
-      },{
-        "flags":512,
-        "keywordFlags":0,
-        "name":"LightningResist",
-        "type":"BASE",
-        "value":10
-      }],"  per Equipped Item with a Fire Resistance Modifier Fire Resistance is unaffected by  Penalties "],
+        "value":10,
+        "1":{
+          "type":"Multiplier",
+          "var":"FireResistModItem"
+        }
+      }]],
   "+10% to Critical Damage Bonus":[[{
         "flags":0,
         "keywordFlags":0,
@@ -1616,79 +1594,43 @@
         "keywordFlags":0,
         "name":"FireResist",
         "type":"BASE",
-        "value":10
+        "value":10,
+        "1":{
+          "type":"Multiplier",
+          "var":"LightningResistModItem"
+        }
       },{
         "flags":0,
         "keywordFlags":0,
         "name":"ColdResist",
         "type":"BASE",
-        "value":10
-      }],"  per Equipped Item with a Lightning Resistance Modifier "],
-  "+10% to Fire and Cold Resistances per Equipped Item with a Lightning Resistance Modifier +15% to Fire and Cold Resistances per Equipped Item with a Lightning Resistance Modifier":[[{
-        "flags":0,
-        "keywordFlags":0,
-        "name":"FireResist",
-        "type":"BASE",
-        "value":10
-      },{
-        "flags":0,
-        "keywordFlags":0,
-        "name":"ColdResist",
-        "type":"BASE",
-        "value":10
-      }],"  per Equipped Item with a Lightning Resistance Modifier +15% to Fire and Cold Resistances per Equipped Item with a Lightning Resistance Modifier "],
-  "+10% to Fire and Cold Resistances per Equipped Item with a Lightning Resistance Modifier Cold Resistance is unaffected by Area Penalties":[[{
-        "flags":512,
-        "keywordFlags":0,
-        "name":"FireResist",
-        "type":"BASE",
-        "value":10
-      },{
-        "flags":512,
-        "keywordFlags":0,
-        "name":"ColdResist",
-        "type":"BASE",
-        "value":10
-      }],"  per Equipped Item with a Lightning Resistance Modifier Cold Resistance is unaffected by  Penalties "],
+        "value":10,
+        "1":{
+          "type":"Multiplier",
+          "var":"LightningResistModItem"
+        }
+      }]],
   "+10% to Fire and Lightning Resistances per Equipped Item with a Cold Resistance Modifier":[[{
         "flags":0,
         "keywordFlags":0,
         "name":"FireResist",
         "type":"BASE",
-        "value":10
+        "value":10,
+        "1":{
+          "type":"Multiplier",
+          "var":"ColdResistModItem"
+        }
       },{
         "flags":0,
         "keywordFlags":0,
         "name":"LightningResist",
         "type":"BASE",
-        "value":10
-      }],"  per Equipped Item with a Cold Resistance Modifier "],
-  "+10% to Fire and Lightning Resistances per Equipped Item with a Cold Resistance Modifier +15% to Fire and Lightning Resistances per Equipped Item with a Cold Resistance Modifier":[[{
-        "flags":0,
-        "keywordFlags":0,
-        "name":"FireResist",
-        "type":"BASE",
-        "value":10
-      },{
-        "flags":0,
-        "keywordFlags":0,
-        "name":"LightningResist",
-        "type":"BASE",
-        "value":10
-      }],"  per Equipped Item with a Cold Resistance Modifier +15% to Fire and Lightning Resistances per Equipped Item with a Cold Resistance Modifier "],
-  "+10% to Fire and Lightning Resistances per Equipped Item with a Cold Resistance Modifier Lightning Resistance is unaffected by Area Penalties":[[{
-        "flags":512,
-        "keywordFlags":0,
-        "name":"FireResist",
-        "type":"BASE",
-        "value":10
-      },{
-        "flags":512,
-        "keywordFlags":0,
-        "name":"LightningResist",
-        "type":"BASE",
-        "value":10
-      }],"  per Equipped Item with a Cold Resistance Modifier Lightning Resistance is unaffected by  Penalties "],
+        "value":10,
+        "1":{
+          "type":"Multiplier",
+          "var":"ColdResistModItem"
+        }
+      }]],
   "+10% to Global Critical Damage Bonus per Green Socket":[[{
         "flags":0,
         "keywordFlags":0,
@@ -2918,27 +2860,22 @@
         "keywordFlags":0,
         "name":"ColdResist",
         "type":"BASE",
-        "value":15
+        "value":15,
+        "1":{
+          "type":"Multiplier",
+          "var":"FireResistModItem"
+        }
       },{
         "flags":0,
         "keywordFlags":0,
         "name":"LightningResist",
         "type":"BASE",
-        "value":15
-      }],"  per Equipped Item with a Fire Resistance Modifier "],
-  "+15% to Cold and Lightning Resistances per Equipped Item with a Fire Resistance Modifier +10% to Fire and Cold Resistances per Equipped Item with a Lightning Resistance Modifier":[[{
-        "flags":0,
-        "keywordFlags":0,
-        "name":"ColdResist",
-        "type":"BASE",
-        "value":15
-      },{
-        "flags":0,
-        "keywordFlags":0,
-        "name":"LightningResist",
-        "type":"BASE",
-        "value":15
-      }],"  per Equipped Item with a Fire Resistance Modifier +10% to Fire and Cold Resistances per Equipped Item with a Lightning Resistance Modifier "],
+        "value":15,
+        "1":{
+          "type":"Multiplier",
+          "var":"FireResistModItem"
+        }
+      }]],
   "+15% to Critical Damage Bonus":[[{
         "flags":0,
         "keywordFlags":0,
@@ -2991,27 +2928,22 @@
         "keywordFlags":0,
         "name":"FireResist",
         "type":"BASE",
-        "value":15
+        "value":15,
+        "1":{
+          "type":"Multiplier",
+          "var":"LightningResistModItem"
+        }
       },{
         "flags":0,
         "keywordFlags":0,
         "name":"ColdResist",
         "type":"BASE",
-        "value":15
-      }],"  per Equipped Item with a Lightning Resistance Modifier "],
-  "+15% to Fire and Cold Resistances per Equipped Item with a Lightning Resistance Modifier You can only Socket 1 Ruby Jewel in this item":[[{
-        "flags":0,
-        "keywordFlags":0,
-        "name":"FireResist",
-        "type":"BASE",
-        "value":15
-      },{
-        "flags":0,
-        "keywordFlags":0,
-        "name":"ColdResist",
-        "type":"BASE",
-        "value":15
-      }],"  per Equipped Item with a Lightning Resistance Modifier You can only Socket 1 Ruby Jewel in this item "],
+        "value":15,
+        "1":{
+          "type":"Multiplier",
+          "var":"LightningResistModItem"
+        }
+      }]],
   "+15% to Fire and Lightning Resistances":[[{
         "flags":0,
         "keywordFlags":0,
@@ -3030,27 +2962,22 @@
         "keywordFlags":0,
         "name":"FireResist",
         "type":"BASE",
-        "value":15
+        "value":15,
+        "1":{
+          "type":"Multiplier",
+          "var":"ColdResistModItem"
+        }
       },{
         "flags":0,
         "keywordFlags":0,
         "name":"LightningResist",
         "type":"BASE",
-        "value":15
-      }],"  per Equipped Item with a Cold Resistance Modifier "],
-  "+15% to Fire and Lightning Resistances per Equipped Item with a Cold Resistance Modifier You can only Socket 1 Emerald Jewel in this item":[[{
-        "flags":0,
-        "keywordFlags":0,
-        "name":"FireResist",
-        "type":"BASE",
-        "value":15
-      },{
-        "flags":0,
-        "keywordFlags":0,
-        "name":"LightningResist",
-        "type":"BASE",
-        "value":15
-      }],"  per Equipped Item with a Cold Resistance Modifier You can only Socket 1 Emerald Jewel in this item "],
+        "value":15,
+        "1":{
+          "type":"Multiplier",
+          "var":"ColdResistModItem"
+        }
+      }]],
   "+15% to Lightning Resistance":[[{
         "flags":0,
         "keywordFlags":0,
@@ -3481,8 +3408,31 @@
           "type":"PerStat"
         }
       }]],
-  "+2 metres to Dodge Roll distance if you haven't Dodge Rolled Recently":[[]," metres to Dodge Roll distance if you haven't Dodge Rolled Recently "],
-  "+2 metres to Dodge Roll distance if you haven't Dodge Rolled Recently -1 metre to Dodge Roll distance if you've Dodge Rolled Recently":[[]," metres to Dodge Roll distance if you haven't Dodge Rolled Recently -1 metre to Dodge Roll distance  "],
+  "+2 metres to Dodge Roll distance if you haven't Dodge Rolled Recently":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"DodgeRollDistance",
+        "type":"BASE",
+        "value":2,
+        "1":{
+          "neg":true,
+          "type":"Condition",
+          "var":"DodgeRolledRecently"
+        }
+      }]],
+  "+2 metres to Melee Strike Range":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"MeleeWeaponRangeMetre",
+        "type":"BASE",
+        "value":2
+      },{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"UnarmedRangeMetre",
+        "type":"BASE",
+        "value":2
+      }]],
   "+2 to Armour per 1 Item Energy Shield on Equipped Boots":[[{
         "flags":0,
         "keywordFlags":0,
@@ -11197,14 +11147,22 @@
         "keywordFlags":0,
         "name":"ColdResist",
         "type":"BASE",
-        "value":8
+        "value":8,
+        "1":{
+          "type":"Multiplier",
+          "var":"FireResistModItem"
+        }
       },{
         "flags":0,
         "keywordFlags":0,
         "name":"LightningResist",
         "type":"BASE",
-        "value":8
-      }],"  per Equipped Item with a Fire Resistance Modifier "],
+        "value":8,
+        "1":{
+          "type":"Multiplier",
+          "var":"FireResistModItem"
+        }
+      }]],
   "+8% to Critical Damage Bonus":[[{
         "flags":0,
         "keywordFlags":0,
@@ -11242,27 +11200,43 @@
         "keywordFlags":0,
         "name":"FireResist",
         "type":"BASE",
-        "value":8
+        "value":8,
+        "1":{
+          "type":"Multiplier",
+          "var":"LightningResistModItem"
+        }
       },{
         "flags":0,
         "keywordFlags":0,
         "name":"ColdResist",
         "type":"BASE",
-        "value":8
-      }],"  per Equipped Item with a Lightning Resistance Modifier "],
+        "value":8,
+        "1":{
+          "type":"Multiplier",
+          "var":"LightningResistModItem"
+        }
+      }]],
   "+8% to Fire and Lightning Resistances per Equipped Item with a Cold Resistance Modifier":[[{
         "flags":0,
         "keywordFlags":0,
         "name":"FireResist",
         "type":"BASE",
-        "value":8
+        "value":8,
+        "1":{
+          "type":"Multiplier",
+          "var":"ColdResistModItem"
+        }
       },{
         "flags":0,
         "keywordFlags":0,
         "name":"LightningResist",
         "type":"BASE",
-        "value":8
-      }],"  per Equipped Item with a Cold Resistance Modifier "],
+        "value":8,
+        "1":{
+          "type":"Multiplier",
+          "var":"ColdResistModItem"
+        }
+      }]],
   "+8% to Lightning Resistance":[[{
         "flags":0,
         "keywordFlags":0,
@@ -11721,8 +11695,17 @@
       }]," seconds to current  Recharge delay per Combo expended when using Skills "],
   "-1 Prefix Modifier allowed":[[]],
   "-1 Suffix Modifier allowed":[[]],
-  "-1 metre to Dodge Roll distance if you've Dodge Rolled Recently":[[]," metre to Dodge Roll distance  "],
-  "-1 metre to Dodge Roll distance if you've Dodge Rolled Recently Repeatable Attacks with this Bow Repeat +1 time if no enemies are in your Presence":[[]," metre to Dodge Roll distance  Repeatable Attacks with this Bow Repeat +1 time if no enemies are in your Presence "],
+  "-1 metre to Dodge Roll distance if you've Dodge Rolled Recently":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"DodgeRollDistance",
+        "type":"BASE",
+        "value":-1,
+        "1":{
+          "type":"Condition",
+          "var":"DodgeRolledRecently"
+        }
+      }]],
   "-1 second to base Energy Shield Recharge delay":[[{
         "flags":0,
         "keywordFlags":0,
@@ -12443,14 +12426,22 @@
         "keywordFlags":0,
         "name":"ColdResist",
         "type":"BASE",
-        "value":0
+        "value":0,
+        "1":{
+          "type":"Multiplier",
+          "var":"FireResistModItem"
+        }
       },{
         "flags":0,
         "keywordFlags":0,
         "name":"LightningResist",
         "type":"BASE",
-        "value":0
-      }],"% to  per Equipped Item with a Fire Resistance Modifier "],
+        "value":0,
+        "1":{
+          "type":"Multiplier",
+          "var":"FireResistModItem"
+        }
+      }],"% to   "],
   "0% to Fire Resistance":[[{
         "flags":0,
         "keywordFlags":0,
@@ -12463,27 +12454,43 @@
         "keywordFlags":0,
         "name":"FireResist",
         "type":"BASE",
-        "value":0
+        "value":0,
+        "1":{
+          "type":"Multiplier",
+          "var":"LightningResistModItem"
+        }
       },{
         "flags":0,
         "keywordFlags":0,
         "name":"ColdResist",
         "type":"BASE",
-        "value":0
-      }],"% to  per Equipped Item with a Lightning Resistance Modifier "],
+        "value":0,
+        "1":{
+          "type":"Multiplier",
+          "var":"LightningResistModItem"
+        }
+      }],"% to   "],
   "0% to Fire and Lightning Resistances per Equipped Item with a Cold Resistance Modifier":[[{
         "flags":0,
         "keywordFlags":0,
         "name":"FireResist",
         "type":"BASE",
-        "value":0
+        "value":0,
+        "1":{
+          "type":"Multiplier",
+          "var":"ColdResistModItem"
+        }
       },{
         "flags":0,
         "keywordFlags":0,
         "name":"LightningResist",
         "type":"BASE",
-        "value":0
-      }],"% to  per Equipped Item with a Cold Resistance Modifier "],
+        "value":0,
+        "1":{
+          "type":"Multiplier",
+          "var":"ColdResistModItem"
+        }
+      }],"% to   "],
   "0% to Lightning Resistance":[[{
         "flags":0,
         "keywordFlags":0,
@@ -15609,14 +15616,14 @@
   "10% increased amount of Life Leeched":[[{
         "flags":0,
         "keywordFlags":0,
-        "name":"MaxLifeLeechRate",
+        "name":"LifeLeechAmount",
         "type":"INC",
         "value":10
       }]],
   "10% increased amount of Life Leeched while Shapeshifted":[[{
         "flags":0,
         "keywordFlags":0,
-        "name":"MaxLifeLeechRate",
+        "name":"LifeLeechAmount",
         "type":"INC",
         "value":10,
         "1":{
@@ -15627,7 +15634,7 @@
   "10% increased amount of Mana Leeched":[[{
         "flags":0,
         "keywordFlags":0,
-        "name":"MaxManaLeechRate",
+        "name":"ManaLeechAmount",
         "type":"INC",
         "value":10
       }]],
@@ -16084,25 +16091,13 @@
         "type":"INC",
         "value":-10
       }]],
-  "10% reduced Slowing Potency of Debuffs on You":[[]," Slowing Potency of Debuffs on You "],
-  "10% reduced Slowing Potency of Debuffs on You 12% increased Critical Spell Damage Bonus":[[{
-        "flags":2,
-        "keywordFlags":0,
-        "name":"CritMultiplier",
-        "type":"INC",
-        "value":-10
-      }]," Slowing Potency of Debuffs on You 12% increased  "],
-  "10% reduced Slowing Potency of Debuffs on You 5% reduced Movement Speed Penalty from using Skills while moving":[[{
+  "10% reduced Slowing Potency of Debuffs on You":[[{
         "flags":0,
         "keywordFlags":0,
-        "name":"MovementSpeed",
+        "name":"SlowEffectOnSelf",
         "type":"INC",
-        "value":-10,
-        "1":{
-          "type":"Condition",
-          "var":"Moving"
-        }
-      }]," Slowing Potency of Debuffs on You 5% reduced  Penalty from using Skills  "],
+        "value":-10
+      }]],
   "10% reduced Spell Area Damage":[[{
         "flags":514,
         "keywordFlags":0,
@@ -16148,6 +16143,13 @@
   "100% Chance to Cause Monster to Flee on Block":[[]," to Cause Monster to Flee on Block "],
   "100% Surpassing chance per enemy Power to gain Mountain's Teachings on Immobilising an enemy, up to a maximum of 30":[[],"% Surpassing chance per enemy Power to gain Mountain's Teachings on Immobilising an enemy, up to a maximum of 30 "],
   "100% Surpassing chance per enemy Power to gain Mountain's Teachings on Immobilising an enemy, up to a maximum of 30 Lose a Mountain's Teaching when you are Hit, or when you use or Sustain an Attack that benefits from Mountain's Teachings":[[],"% Surpassing chance per enemy Power to gain Mountain's Teachings on Immobilising an enemy, up to a maximum of 30 Lose a Mountain's Teaching when you are Hit, or when you use or Sustain an Attack that benefits from Mountain's Teachings "],
+  "100% chance for Lightning Skills to Chain an additional time":[[{
+        "flags":0,
+        "keywordFlags":128,
+        "name":"ChainChance",
+        "type":"BASE",
+        "value":100
+      }]],
   "100% chance to Avoid being Chilled during Onslaught":[[{
         "flags":0,
         "keywordFlags":0,
@@ -16199,7 +16201,7 @@
         "type":"BASE",
         "value":100
       }]],
-  "100% chance to Trigger Level 1 Raise Spiders on Kill":[[]],
+  "100% chance to Trigger Level 1 Raise Spiders on Kill":[[]," to Trigger Level 1 Raise Spiders  "],
   "100% chance to create Consecrated Ground when you Block":[[]," to create Consecrated Ground when you Block "],
   "100% chance to create Desecrated Ground when you Block":[[]," to create Desecrated Ground when you Block "],
   "100% chance to knockback on Counterattack":[[]," to knockback on Counterattack "],
@@ -16937,7 +16939,7 @@
   "100% increased amount of Life Leeched":[[{
         "flags":0,
         "keywordFlags":0,
-        "name":"MaxLifeLeechRate",
+        "name":"LifeLeechAmount",
         "type":"INC",
         "value":100
       }]],
@@ -17079,6 +17081,13 @@
         "type":"INC",
         "value":-100
       }],"  of Curses on you "],
+  "100% reduced Duration of Curses on you 50% increased Runic Ward Regeneration Rate":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"Duration",
+        "type":"INC",
+        "value":-100
+      }],"  of Curses on you 50% increased Runic Ward Regeneration Rate "],
   "100% reduced Duration of Curses on you Curses you inflict spread to enemies within 3 metres when Cursed enemy dies":[[{
         "flags":0,
         "keywordFlags":0,
@@ -17402,14 +17411,14 @@
   "11% increased amount of Life Leeched":[[{
         "flags":0,
         "keywordFlags":0,
-        "name":"MaxLifeLeechRate",
+        "name":"LifeLeechAmount",
         "type":"INC",
         "value":11
       }]],
   "11% increased amount of Mana Leeched":[[{
         "flags":0,
         "keywordFlags":0,
-        "name":"MaxManaLeechRate",
+        "name":"ManaLeechAmount",
         "type":"INC",
         "value":11
       }]],
@@ -17537,14 +17546,17 @@
         "type":"BASE",
         "value":12
       }]],
-  "12% chance for Trigger skills to refund half of Energy Spent":[[]," for Trigger skills to refund half of Energy Spent "],
-  "12% chance for Trigger skills to refund half of Energy Spent 8% increased chance to inflict Ailments":[[{
+  "12% chance for Trigger skills to refund half of Energy Spent":[[{
         "flags":0,
         "keywordFlags":0,
-        "name":"AilmentChance",
+        "name":"EnergyRefundChance",
         "type":"BASE",
-        "value":12
-      }]," for Trigger skills to refund half of Energy Spent 8% increased  "],
+        "value":12,
+        "1":{
+          "skillType":32,
+          "type":"SkillType"
+        }
+      }]],
   "12% chance to Avoid Elemental Ailments per Grand Spectrum":[[{
         "flags":0,
         "keywordFlags":0,
@@ -18428,7 +18440,7 @@
   "12% increased amount of Life Leeched":[[{
         "flags":0,
         "keywordFlags":0,
-        "name":"MaxLifeLeechRate",
+        "name":"LifeLeechAmount",
         "type":"INC",
         "value":12
       }]],
@@ -18482,7 +18494,13 @@
         "type":"BASE",
         "value":12
       }]],
-  "12% reduced Slowing Potency of Debuffs on You":[[]," Slowing Potency of Debuffs on You "],
+  "12% reduced Slowing Potency of Debuffs on You":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"SlowEffectOnSelf",
+        "type":"INC",
+        "value":-12
+      }]],
   "12.5 Life Regeneration per second":[[{
         "flags":0,
         "keywordFlags":0,
@@ -18723,7 +18741,7 @@
   "125% increased amount of Mana Leeched if you've dealt a Critical Hit Recently":[[{
         "flags":0,
         "keywordFlags":0,
-        "name":"MaxManaLeechRate",
+        "name":"ManaLeechAmount",
         "type":"INC",
         "value":125,
         "1":{
@@ -21529,7 +21547,13 @@
         "type":"INC",
         "value":15
       }]],
-  "15% increased Slowing Potency of Debuffs on You":[[]," Slowing Potency of Debuffs on You "],
+  "15% increased Slowing Potency of Debuffs on You":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"SlowEffectOnSelf",
+        "type":"INC",
+        "value":15
+      }]],
   "15% increased Spell Damage":[[{
         "flags":2,
         "keywordFlags":0,
@@ -21710,14 +21734,14 @@
   "15% increased amount of Life Leeched":[[{
         "flags":0,
         "keywordFlags":0,
-        "name":"MaxLifeLeechRate",
+        "name":"LifeLeechAmount",
         "type":"INC",
         "value":15
       }]],
   "15% increased amount of Life Leeched while Shapeshifted":[[{
         "flags":0,
         "keywordFlags":0,
-        "name":"MaxLifeLeechRate",
+        "name":"LifeLeechAmount",
         "type":"INC",
         "value":15,
         "1":{
@@ -22211,7 +22235,13 @@
         "type":"INC",
         "value":-15
       }]],
-  "15% reduced Slowing Potency of Debuffs on You":[[]," Slowing Potency of Debuffs on You "],
+  "15% reduced Slowing Potency of Debuffs on You":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"SlowEffectOnSelf",
+        "type":"INC",
+        "value":-15
+      }]],
   "15% reduced Spell Damage":[[{
         "flags":2,
         "keywordFlags":0,
@@ -22436,7 +22466,7 @@
   "150% increased amount of Life Leeched":[[{
         "flags":0,
         "keywordFlags":0,
-        "name":"MaxLifeLeechRate",
+        "name":"LifeLeechAmount",
         "type":"INC",
         "value":150
       }]],
@@ -22866,14 +22896,14 @@
   "16% increased amount of Life Leeched":[[{
         "flags":0,
         "keywordFlags":0,
-        "name":"MaxLifeLeechRate",
+        "name":"LifeLeechAmount",
         "type":"INC",
         "value":16
       }]],
   "16% increased amount of Mana Leeched":[[{
         "flags":0,
         "keywordFlags":0,
-        "name":"MaxManaLeechRate",
+        "name":"ManaLeechAmount",
         "type":"INC",
         "value":16
       }]],
@@ -22901,7 +22931,13 @@
         "type":"INC",
         "value":-16
       }]],
-  "16% reduced Slowing Potency of Debuffs on You":[[]," Slowing Potency of Debuffs on You "],
+  "16% reduced Slowing Potency of Debuffs on You":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"SlowEffectOnSelf",
+        "type":"INC",
+        "value":-16
+      }]],
   "160% increased Armour":[[{
         "flags":0,
         "keywordFlags":0,
@@ -24787,31 +24823,11 @@
           "type":"SkillType"
         }
       }]],
-  "20% chance to Trigger Level 16 Molten Burst on Melee Hit":[[]],
-  "20% chance to Trigger Level 20 Shade Form when you Use a Socketed Skill":[[]],
-  "20% chance to Trigger Level 20 Summon Volatile Anomaly on Kill":[[]],
-  "20% chance to Trigger Level 20 Tentacle Whip on Kill":[[]],
-  "20% chance to Trigger Level 25 Summon Spectral Wolf on Critical Hit with this Weapon":[[{
-        "flags":0,
-        "keywordFlags":0,
-        "name":"ExtraSkillMod",
-        "type":"LIST",
-        "value":{
-          "mod":{
-            "flags":0,
-            "keywordFlags":0,
-            "name":"SkillData",
-            "type":"LIST",
-            "value":{
-              "key":"triggerOnCrit",
-              "value":true
-            }
-          }
-        },
-        "1":{
-          "type":"SkillId"
-        }
-      }]],
+  "20% chance to Trigger Level 16 Molten Burst on Melee Hit":[[]," to Trigger Level 16 Molten Burst  "],
+  "20% chance to Trigger Level 20 Shade Form when you Use a Socketed Skill":[[]," to Trigger Level 20 Shade Form when you Use a Socketed Skill "],
+  "20% chance to Trigger Level 20 Summon Volatile Anomaly on Kill":[[]," to Trigger Level 20 Summon Volatile Anomaly  "],
+  "20% chance to Trigger Level 20 Tentacle Whip on Kill":[[]," to Trigger Level 20 Tentacle Whip  "],
+  "20% chance to Trigger Level 25 Summon Spectral Wolf on Critical Hit with this Weapon":[[]," to Trigger Level 25 Summon Spectral Wolf  "],
   "20% chance to cause Bleeding on Hit":[[{
         "flags":0,
         "keywordFlags":0,
@@ -26827,7 +26843,7 @@
   "20% increased amount of Life Leeched":[[{
         "flags":0,
         "keywordFlags":0,
-        "name":"MaxLifeLeechRate",
+        "name":"LifeLeechAmount",
         "type":"INC",
         "value":20
       }]],
@@ -27496,37 +27512,13 @@
           }
         }
       }],"  which create Undead s 30% increased Reservation Efficiency of Skills which create Undead Minions "],
-  "20% reduced Slowing Potency of Debuffs on You":[[]," Slowing Potency of Debuffs on You "],
-  "20% reduced Slowing Potency of Debuffs on You 6% reduced Movement Speed Penalty from using Skills while moving":[[{
+  "20% reduced Slowing Potency of Debuffs on You":[[{
         "flags":0,
         "keywordFlags":0,
-        "name":"MovementSpeed",
-        "type":"INC",
-        "value":-20,
-        "1":{
-          "type":"Condition",
-          "var":"Moving"
-        }
-      }]," Slowing Potency of Debuffs on You 6% reduced  Penalty from using Skills  "],
-  "20% reduced Slowing Potency of Debuffs on You 8% reduced Movement Speed Penalty from using Skills while moving":[[{
-        "flags":0,
-        "keywordFlags":0,
-        "name":"MovementSpeed",
-        "type":"INC",
-        "value":-20,
-        "1":{
-          "type":"Condition",
-          "var":"Moving"
-        }
-      }]," Slowing Potency of Debuffs on You 8% reduced  Penalty from using Skills  "],
-  "20% reduced Slowing Potency of Debuffs on You Buffs on you expire 10% slower":[[]," Slowing Potency of Debuffs on You Buffs on you expire 10% slower "],
-  "20% reduced Slowing Potency of Debuffs on You Gain 12% of Damage as Extra Fire Damage":[[{
-        "flags":0,
-        "keywordFlags":0,
-        "name":"Damage",
+        "name":"SlowEffectOnSelf",
         "type":"INC",
         "value":-20
-      }]," Slowing Potency of Debuffs on You Gain 12% of  as Extra Fire Damage "],
+      }]],
   "20% reduced Strength Requirement":[[{
         "flags":0,
         "keywordFlags":0,
@@ -27692,7 +27684,7 @@
   "200% increased amount of Life Leeched":[[{
         "flags":0,
         "keywordFlags":0,
-        "name":"MaxLifeLeechRate",
+        "name":"LifeLeechAmount",
         "type":"INC",
         "value":200
       }]],
@@ -27774,7 +27766,13 @@
         "type":"INC",
         "value":21
       }]],
-  "21% reduced Slowing Potency of Debuffs on You if you've used a Charm Recently":[[]," Slowing Potency of Debuffs on You if you've used a Charm Recently "],
+  "21% reduced Slowing Potency of Debuffs on You if you've used a Charm Recently":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"SlowEffectOnSelf",
+        "type":"INC",
+        "value":-21
+      }],"  if you've used a Charm Recently "],
   "22% increased Attack Speed":[[{
         "flags":1,
         "keywordFlags":0,
@@ -28091,7 +28089,7 @@
   "23% increased amount of Life Leeched":[[{
         "flags":0,
         "keywordFlags":0,
-        "name":"MaxLifeLeechRate",
+        "name":"LifeLeechAmount",
         "type":"INC",
         "value":23
       }]],
@@ -28217,7 +28215,13 @@
           "type":"Global"
         }
       }]],
-  "24% reduced Slowing Potency of Debuffs on You":[[]," Slowing Potency of Debuffs on You "],
+  "24% reduced Slowing Potency of Debuffs on You":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"SlowEffectOnSelf",
+        "type":"INC",
+        "value":-24
+      }]],
   "240% increased Evasion Rating":[[{
         "flags":0,
         "keywordFlags":0,
@@ -28277,6 +28281,13 @@
   "25% Chance to gain a Charge when you kill an enemy Energy Shield Recharge starts on use":[null,"a Charge  Energy Shield Recharge starts on use "],
   "25% Chance to revive a random Permanent Minion whenever you use a Command Skill":[[]," to revive a random Permanent  whenever you use a Command Skill "],
   "25% Chance to revive a random Permanent Minion whenever you use a Command Skill 25% Surpassing Chance to gain a Puppet Master stack whenever you use a Command Skill":[[]," to revive a random Permanent  whenever you use a Command Skill 25% Surpassing Chance to gain a Puppet Master stack whenever you use a Command Skill "],
+  "25% Life Recovery from Flasks also applies to Runic Ward":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"LifeFlaskRecoveryAppliesToWard",
+        "type":"BASE",
+        "value":25
+      }]],
   "25% Surpassing Chance to gain a Puppet Master stack whenever you use a Command Skill":[[],"% Surpassing Chance to gain a Puppet Master stack whenever you use a Command Skill "],
   "25% chance for Attacks to Maim on Hit against Poisoned Enemies":[[],"  to Maim on Hit  "],
   "25% chance for Attacks to Maim on Hit against Poisoned Enemies 25% increased Magnitude of Poison you inflict":[[{
@@ -28307,7 +28318,17 @@
       }]," for  to Pierce Enemies within 3m distance of you "],
   "25% chance for Skills to retain 40% of Glory on use":[[]," for Skills to retain 40% of Glory on use "],
   "25% chance for Slam Skills you use yourself to cause an additional Aftershock":[[]," for Slam Skills you use yourself to cause an additional Aftershock "],
-  "25% chance for Trigger skills to refund half of Energy Spent":[[]," for Trigger skills to refund half of Energy Spent "],
+  "25% chance for Trigger skills to refund half of Energy Spent":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"EnergyRefundChance",
+        "type":"BASE",
+        "value":25,
+        "1":{
+          "skillType":32,
+          "type":"SkillType"
+        }
+      }]],
   "25% chance on Consuming a Shock on an Enemy to reapply it":[[]," on Consuming a Shock on an Enemy to reapply it "],
   "25% chance on Shocking Enemies to created Shocked Ground":[[{
         "flags":0,
@@ -28343,18 +28364,7 @@
         "type":"BASE",
         "value":25
       }]],
-  "25% chance to Curse Non-Cursed Enemies with Enfeeble on Hit":[[{
-        "flags":0,
-        "keywordFlags":0,
-        "name":"ExtraSkill",
-        "type":"LIST",
-        "value":{
-          "level":1,
-          "noSupports":true,
-          "skillId":"EnfeeblePlayer",
-          "triggered":true
-        }
-      }]],
+  "25% chance to Curse Non-Cursed Enemies with Enfeeble on Hit":[[]," to Curse Non-Cursed Enemies with "],
   "25% chance to Curse you with Punishment on Kill":[[]," to Curse you with Punishment  "],
   "25% chance to Intimidate Enemies for 4 seconds on Hit":[[]," to Intimidate Enemies   "],
   "25% chance to Intimidate Enemies for 4 seconds on Hit 100% chance to Intimidate Enemies for 4 seconds on Hit":[[]," to Intimidate Enemies   100% chance to Intimidate Enemies  on Hit "],
@@ -28394,7 +28404,17 @@
         "type":"BASE",
         "value":25
       }]],
-  "25% chance to Trigger Level 10 Summon Raging Spirit on Kill":[[]],
+  "25% chance to Trigger Level 10 Summon Raging Spirit on Kill":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"Spirit",
+        "type":"BASE",
+        "value":25,
+        "1":{
+          "type":"Condition",
+          "var":"KilledRecently"
+        }
+      }]," to Trigger Level 10 Summon Raging   "],
   "25% chance to be inflicted with Bleeding when Hit":[[]," to be inflicted  when Hit "],
   "25% chance to cause Bleeding on Hit":[[{
         "flags":0,
@@ -28465,7 +28485,13 @@
   "25% chance to not destroy Corpses when Consuming Corpses":[[]," to not destroy Corpses when Consuming Corpses "],
   "25% chance when you gain a Power Charge to gain an additional Power Charge":[[]," when you gain a Power Charge to gain an additional Power Charge "],
   "25% chance when you gain an Endurance Charge to gain an additional Endurance Charge":[[]," when you gain an Endurance Charge to gain an additional Endurance Charge "],
-  "25% faster Dodge Roll":[[]," Dodge Roll "],
+  "25% faster Dodge Roll":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"DodgeRollSpeed",
+        "type":"INC",
+        "value":25
+      }]],
   "25% faster start of Energy Shield Recharge":[[{
         "flags":0,
         "keywordFlags":0,
@@ -29973,14 +29999,14 @@
   "25% increased amount of Life Leeched":[[{
         "flags":0,
         "keywordFlags":0,
-        "name":"MaxLifeLeechRate",
+        "name":"LifeLeechAmount",
         "type":"INC",
         "value":25
       }]],
   "25% increased amount of Life Leeched if you've consumed a Frenzy Charge Recently":[[{
         "flags":0,
         "keywordFlags":0,
-        "name":"MaxLifeLeechRate",
+        "name":"LifeLeechAmount",
         "type":"INC",
         "value":25,
         "1":{
@@ -29992,7 +30018,7 @@
   "25% increased amount of Mana Leeched":[[{
         "flags":0,
         "keywordFlags":0,
-        "name":"MaxManaLeechRate",
+        "name":"ManaLeechAmount",
         "type":"INC",
         "value":25
       }]],
@@ -30698,7 +30724,13 @@
         "type":"INC",
         "value":-25
       }]],
-  "25% reduced Slowing Potency of Debuffs on You":[[]," Slowing Potency of Debuffs on You "],
+  "25% reduced Slowing Potency of Debuffs on You":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"SlowEffectOnSelf",
+        "type":"INC",
+        "value":-25
+      }]],
   "25% reduced Spirit":[[{
         "flags":0,
         "keywordFlags":0,
@@ -32174,14 +32206,13 @@
         "type":"BASE",
         "value":30
       }]],
-  "30% faster Dodge Roll":[[]," Dodge Roll "],
-  "30% faster Dodge Roll Gain Guard equal to 20% of missing Energy Shield for 4 seconds when you Dodge Roll":[[{
+  "30% faster Dodge Roll":[[{
         "flags":0,
         "keywordFlags":0,
-        "name":"EnergyShield",
+        "name":"DodgeRollSpeed",
         "type":"INC",
         "value":30
-      }]," Dodge Roll Gain Guard equal to 20% of missing   when you Dodge Roll "],
+      }]],
   "30% increased Accuracy Rating":[[{
         "flags":0,
         "keywordFlags":0,
@@ -33722,7 +33753,7 @@
   "30% increased amount of Life Leeched if you've consumed a Frenzy Charge Recently":[[{
         "flags":0,
         "keywordFlags":0,
-        "name":"MaxLifeLeechRate",
+        "name":"LifeLeechAmount",
         "type":"INC",
         "value":30,
         "1":{
@@ -33734,7 +33765,7 @@
   "30% increased amount of Mana Leeched":[[{
         "flags":0,
         "keywordFlags":0,
-        "name":"MaxManaLeechRate",
+        "name":"ManaLeechAmount",
         "type":"INC",
         "value":30
       }]],
@@ -34423,6 +34454,13 @@
         "flags":0,
         "keywordFlags":0,
         "name":"EvasionAndEnergyShield",
+        "type":"INC",
+        "value":300
+      }]],
+  "300% increased Freeze Buildup":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"EnemyFreezeBuildup",
         "type":"INC",
         "value":300
       }]],
@@ -35169,7 +35207,25 @@
         "type":"INC",
         "value":35
       }]],
-  "35% increased Magnitude of Elemental Ailments you inflict with Spells":[[]," Magnitude of Elemental Ailments you inflict  "],
+  "35% increased Magnitude of Elemental Ailments you inflict with Spells":[[{
+        "flags":0,
+        "keywordFlags":1082261504,
+        "name":"AilmentMagnitude",
+        "type":"INC",
+        "value":35
+      },{
+        "flags":0,
+        "keywordFlags":131072,
+        "name":"EnemyShockMagnitude",
+        "type":"INC",
+        "value":35
+      },{
+        "flags":0,
+        "keywordFlags":131072,
+        "name":"EnemyChillMagnitude",
+        "type":"INC",
+        "value":35
+      }]],
   "35% increased Magnitude of Ignite against Poisoned enemies":[[{
         "flags":0,
         "keywordFlags":8388608,
@@ -35322,7 +35378,7 @@
   "35% increased amount of Life Leeched":[[{
         "flags":0,
         "keywordFlags":0,
-        "name":"MaxLifeLeechRate",
+        "name":"LifeLeechAmount",
         "type":"INC",
         "value":35
       }]],
@@ -36405,8 +36461,13 @@
         "type":"INC",
         "value":-4
       }]],
-  "4% reduced Slowing Potency of Debuffs on You":[[]," Slowing Potency of Debuffs on You "],
-  "4% reduced Slowing Potency of Debuffs on You Debuffs on you expire 3% faster":[[]," Slowing Potency of Debuffs on You Debuffs on you expire 3% faster "],
+  "4% reduced Slowing Potency of Debuffs on You":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"SlowEffectOnSelf",
+        "type":"INC",
+        "value":-4
+      }]],
   "4.5 Life Regeneration per second":[[{
         "flags":0,
         "keywordFlags":0,
@@ -37527,6 +37588,13 @@
           "type":"SkillType"
         }
       }]],
+  "40% increased Runic Ward Regeneration Rate":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"WardRegen",
+        "type":"INC",
+        "value":40
+      }]],
   "40% increased Shock Duration":[[{
         "flags":0,
         "keywordFlags":0,
@@ -38461,7 +38529,13 @@
         }
       }],"  Raise  "],
   "45% reduced Quantity of Fish Caught":[[]," Quantity of Fish Caught "],
-  "45% reduced Slowing Potency of Debuffs on You":[[]," Slowing Potency of Debuffs on You "],
+  "45% reduced Slowing Potency of Debuffs on You":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"SlowEffectOnSelf",
+        "type":"INC",
+        "value":-45
+      }]],
   "450 Chaos Damage taken per second":[[{
         "flags":0,
         "keywordFlags":0,
@@ -39735,7 +39809,13 @@
         "type":"INC",
         "value":-5
       }]],
-  "5% reduced Slowing Potency of Debuffs on You":[[]," Slowing Potency of Debuffs on You "],
+  "5% reduced Slowing Potency of Debuffs on You":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"SlowEffectOnSelf",
+        "type":"INC",
+        "value":-5
+      }]],
   "5% reduced effect of Curses on you":[[{
         "flags":0,
         "keywordFlags":0,
@@ -39771,6 +39851,13 @@
         "type":"BASE",
         "value":50
       }]," for  to Pierce Enemies within 3m distance of you "],
+  "50% chance for Spell Skills to fire 2 additional Projectiles":[[{
+        "flags":2,
+        "keywordFlags":0,
+        "name":"TwoAdditionalProjectilesChance",
+        "type":"BASE",
+        "value":50
+      }]],
   "50% chance to Avoid Death from Hits":[[]," to Avoid Death from Hits "],
   "50% chance to Avoid being Chilled":[[{
         "flags":0,
@@ -40893,6 +40980,13 @@
           "var":"LowLife"
         }
       }]],
+  "50% increased Runic Ward Regeneration Rate":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"WardRegen",
+        "type":"INC",
+        "value":50
+      }]],
   "50% increased Shock Chance against Electrocuted Enemies":[[{
         "flags":0,
         "keywordFlags":0,
@@ -41026,7 +41120,7 @@
   "50% increased amount of Mana Leeched":[[{
         "flags":0,
         "keywordFlags":0,
-        "name":"MaxManaLeechRate",
+        "name":"ManaLeechAmount",
         "type":"INC",
         "value":50
       }]],
@@ -41045,6 +41139,13 @@
           },
           "unscalable":true
         }
+      }]],
+  "50% increased effect of Arcane Surge on you":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"ArcaneSurgeEffect",
+        "type":"INC",
+        "value":50
       }]],
   "50% increased effect of Curses on you":[[{
         "flags":0,
@@ -41206,7 +41307,7 @@
   "50% more amount of Life Leeched":[[{
         "flags":0,
         "keywordFlags":0,
-        "name":"MaxLifeLeechRate",
+        "name":"LifeLeechAmount",
         "type":"MORE",
         "value":50
       }]],
@@ -41621,14 +41722,13 @@
         "type":"INC",
         "value":-50
       }]],
-  "50% reduced Slowing Potency of Debuffs on You":[[]," Slowing Potency of Debuffs on You "],
-  "50% reduced Slowing Potency of Debuffs on You 20 to 30 Physical Thorns damage":[[{
-        "flags":32,
+  "50% reduced Slowing Potency of Debuffs on You":[[{
+        "flags":0,
         "keywordFlags":0,
-        "name":"Damage",
+        "name":"SlowEffectOnSelf",
         "type":"INC",
         "value":-50
-      }]," Slowing Potency of Debuffs on You 20 to 30 Physical  "],
+      }]],
   "50% reduced bonuses gained from Equipped Focus":[[{
         "flags":0,
         "keywordFlags":0,
@@ -41761,7 +41861,7 @@
           "damageType":"physical"
         }
       }]],
-  "51% chance to Trigger Level 1 Create Lesser Shrine when you Kill an Enemy":[[]],
+  "51% chance to Trigger Level 1 Create Lesser Shrine when you Kill an Enemy":[[]," to Trigger Level 1 Create Lesser Shrine  "],
   "51% increased Charges":[[{
         "flags":0,
         "keywordFlags":0,
@@ -42617,7 +42717,7 @@
   "6% increased amount of Life Leeched":[[{
         "flags":0,
         "keywordFlags":0,
-        "name":"MaxLifeLeechRate",
+        "name":"LifeLeechAmount",
         "type":"INC",
         "value":6
       }]],
@@ -42718,8 +42818,12 @@
         "1":{
           "type":"Condition",
           "var":"CriticalStrike"
+        },
+        "2":{
+          "type":"Multiplier",
+          "var":"ColdResistModItem"
         }
-      }]," for    to be Lucky +10% to Fire and Lightning Resistances per Equipped Item with a Cold Resistance Modifier "],
+      }]," for    to be Lucky +10% to Fire and Lightning Resistances  "],
   "60% chance to Poison on Hit with this weapon":[[{
         "flags":8192,
         "keywordFlags":0,
@@ -42980,6 +43084,13 @@
         "flags":0,
         "keywordFlags":0,
         "name":"IntRequirement",
+        "type":"INC",
+        "value":60
+      }]],
+  "60% increased Lightning Damage":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"LightningDamage",
         "type":"INC",
         "value":60
       }]],
@@ -45355,7 +45466,7 @@
   "8% increased amount of Life Leeched":[[{
         "flags":0,
         "keywordFlags":0,
-        "name":"MaxLifeLeechRate",
+        "name":"LifeLeechAmount",
         "type":"INC",
         "value":8
       }]],
@@ -45537,7 +45648,13 @@
         "type":"INC",
         "value":-8
       }]],
-  "8% reduced Slowing Potency of Debuffs on You":[[]," Slowing Potency of Debuffs on You "],
+  "8% reduced Slowing Potency of Debuffs on You":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"SlowEffectOnSelf",
+        "type":"INC",
+        "value":-8
+      }]],
   "80% chance to Avoid being Chilled":[[{
         "flags":0,
         "keywordFlags":0,
@@ -46079,7 +46196,17 @@
         "type":"BASE",
         "value":9
       }]],
-  "9% chance for Trigger skills to refund half of Energy Spent":[[]," for Trigger skills to refund half of Energy Spent "],
+  "9% chance for Trigger skills to refund half of Energy Spent":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"EnergyRefundChance",
+        "type":"BASE",
+        "value":9,
+        "1":{
+          "skillType":32,
+          "type":"SkillType"
+        }
+      }]],
   "9% chance to Freeze":[[{
         "flags":0,
         "keywordFlags":0,
@@ -58528,7 +58655,37 @@
         }
       }]],
   "Attacks have Added minimum Lightning Damage equal to 1% of maximum Mana":[null,"Added minimum Lightning Damage equal to 1% of maximum Mana "],
-  "Attacks have added Chaos damage equal to 3% of maximum Life":[null,"added Chaos damage equal to 3% of maximum Life "],
+  "Attacks have added Chaos damage equal to 3% of maximum Life":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"ChaosMin",
+        "type":"BASE",
+        "value":1,
+        "1":{
+          "percent":3,
+          "stat":"Life",
+          "type":"PercentStat"
+        },
+        "2":{
+          "skillType":1,
+          "type":"SkillType"
+        }
+      },{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"ChaosMax",
+        "type":"BASE",
+        "value":1,
+        "1":{
+          "percent":3,
+          "stat":"Life",
+          "type":"PercentStat"
+        },
+        "2":{
+          "skillType":1,
+          "type":"SkillType"
+        }
+      }]],
   "Attacks have added Physical damage equal to 3% of maximum Life":[[{
         "flags":0,
         "keywordFlags":0,
@@ -60147,7 +60304,7 @@
   "Can instead consume 25% of maximum Mana to trigger Charms with insufficient charges":[null,"Can instead consume 25% of maximum Mana to trigger Charms with insufficient charges "],
   "Can only use a Normal Body Armour":[null,"Can only use a Normal Body Armour "],
   "Can only use a Normal Body Armour +200 to Armour for each Connected Notable Passive Skill Allocated":[null,"Can only use a Normal Body Armour +200 to Armour for each Connected Notable Passive Skill Allocated "],
-  "Can roll Ring Modifiers":[null,"Can roll Ring Modifiers "],
+  "Can roll Ring Modifiers":[[]],
   "Can tattoo Runes onto your body, gaining":[[{
         "flags":0,
         "keywordFlags":0,
@@ -60634,7 +60791,7 @@
   "Carved to glorify 6000 new faithful converted by High Templar Maxarius Passives in radius are Conquered by the Templars":[null,"Carved to glorify 6000 new faithful converted by High Templar Maxarius Passives in radius are Conquered by the Templars "],
   "Cascadable Spells have 20% chance to Echo":[null,"Cascadable Spells have 20% chance to Echo "],
   "Cascadable Spells have 20% chance to Echo Repeatable Spells have 20% chance to Repeat":[null,"Cascadable Spells have 20% chance to Echo Repeatable Spells have 20% chance to Repeat "],
-  "Catalysts can be applied to this item":[null,"Catalysts can be applied to this item "],
+  "Catalysts can be applied to this item":[[]],
   "Causes 175% increased Stun Buildup":[[{
         "flags":0,
         "keywordFlags":0,
@@ -61893,7 +62050,7 @@
       }]],
   "Consume all Rage when Shapeshifting to Human form to recover 1% of maximum life per Rage Consumed":[null,"Consume all Rage when Shapeshifting to Human form to recover 1% of maximum life per Rage Consumed "],
   "Consumes Frenzy Charges on use":[null,"Consumes Frenzy Charges on use "],
-  "Consumes a Void Charge to Trigger Level 20 Void Shot when you fire Arrows with a Non-Triggered Skill":[[]],
+  "Consumes a Void Charge to Trigger Level 20 Void Shot when you fire Arrows with a Non-Triggered Skill":[null,"Consumes a Void Charge to Trigger Level 20 Void Shot when you fire Arrows with a Non-Triggered Skill "],
   "Consuming Glory grants you 3% increased Attack damage per Glory consumed for 6 seconds, up to 60%":[null,"Consuming Glory grants you 3% increased Attack damage per Glory consumed for 6 seconds, up to 60% "],
   "Convert 1% of maximum Life to twice as much Armour per 1% Chaos Resistance above 0%":[[{
         "flags":0,
@@ -70429,7 +70586,7 @@
         "type":"LIST",
         "value":{
           "level":11,
-          "skillId":"UniqueBreachLightningBoltPlayer"
+          "skillId":"LightningBoltPlayer"
         }
       }]],
   "Grants Skill: Level 11 Malice":[[{
@@ -71103,7 +71260,7 @@
         "type":"LIST",
         "value":{
           "level":20,
-          "skillId":"UniqueBreachLightningBoltPlayer"
+          "skillId":"LightningBoltPlayer"
         }
       }]],
   "Grants Skill: Level 20 Malice":[[{
@@ -73069,8 +73226,19 @@
         "type":"FLAG",
         "value":true
       }]],
-  "Infinite Parry Range":[null,"Infinite Parry Range "],
-  "Infinite Parry Range 50% increased Parried Debuff Duration":[null,"Infinite Parry Range 50% increased Parried Debuff Duration "],
+  "Infinite Parry Range":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"ParryRangeNonProj",
+        "type":"INC",
+        "value":null
+      },{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"ParryRangeProj",
+        "type":"INC",
+        "value":null
+      }]],
   "Inflict Abyssal Wasting on Hit":[[{
         "flags":0,
         "keywordFlags":0,
@@ -73523,7 +73691,17 @@
           "var":"InvocationSkill"
         }
       }]],
-  "Invocated Spells have 15% chance to consume half as much Energy":[[]," to consume half as much Energy "],
+  "Invocated Spells have 15% chance to consume half as much Energy":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"EnergyConsumeHalfChance",
+        "type":"BASE",
+        "value":15,
+        "1":{
+          "skillType":158,
+          "type":"SkillType"
+        }
+      }]],
   "Invocated Spells have 30% increased Critical Hit Chance":[[{
         "flags":0,
         "keywordFlags":131072,
@@ -73535,8 +73713,28 @@
           "var":"InvocationSkill"
         }
       }]],
-  "Invocated Spells have 40% chance to consume half as much Energy":[[]," to consume half as much Energy "],
-  "Invocated skills have 30% increased Maximum Energy":[[]," Maximum Energy "],
+  "Invocated Spells have 40% chance to consume half as much Energy":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"EnergyConsumeHalfChance",
+        "type":"BASE",
+        "value":40,
+        "1":{
+          "skillType":158,
+          "type":"SkillType"
+        }
+      }]],
+  "Invocated skills have 30% increased Maximum Energy":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"MaximumEnergy",
+        "type":"INC",
+        "value":30,
+        "1":{
+          "skillType":158,
+          "type":"SkillType"
+        }
+      }]],
   "Invocation Skills cannot gain Energy while Triggering Spells":[null,"Invocation Skills cannot gain Energy while Triggering Spells "],
   "Invocation Skills cannot gain Energy while Triggering Spells Invoked Spells consume 50% less Energy":[null,"Invocation Skills cannot gain Energy while Triggering Spells Invoked Spells consume 50% less Energy "],
   "Invocation Skills instead Trigger Spells every 2 seconds":[null,"Invocation Skills instead Trigger Spells every 2 seconds "],
@@ -73660,7 +73858,25 @@
         "type":"BASE",
         "value":3
       }]],
-  "Leech 30% faster":[null,"Leech 30% faster "],
+  "Leech 30% faster":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"LifeLeechRate",
+        "type":"INC",
+        "value":30
+      },{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"ManaLeechRate",
+        "type":"INC",
+        "value":30
+      },{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"EnergyShieldLeechRate",
+        "type":"INC",
+        "value":30
+      }]],
   "Leech 5% of Physical Attack Damage as Life":[[{
         "flags":1,
         "keywordFlags":0,
@@ -73745,9 +73961,13 @@
         "type":"INC",
         "value":50
       }]],
-  "Leech Life 67% less quickly":[null,"Leech Life 67% less quickly "],
-  "Leech Life 67% less quickly Cannot Recover Life other than from Leech":[null,"Leech Life 67% less quickly Cannot Recover Life other than from Leech "],
-  "Leech Life 67% less quickly Cannot Recover Life other than from Leech Life Leech effects are not removed when Unreserved Life is Filled":[null,"Leech Life 67% less quickly Cannot Recover Life other than from Leech Life Leech effects are not removed when Unreserved Life is Filled "],
+  "Leech Life 67% less quickly":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"LifeLeechRate",
+        "type":"MORE",
+        "value":-67
+      }]],
   "Leech Life 750% faster":[[{
         "flags":0,
         "keywordFlags":0,
@@ -73769,7 +73989,13 @@
         "type":"INC",
         "value":-8
       }]],
-  "Leech Mana 750% faster":[null,"Leech Mana 750% faster "],
+  "Leech Mana 750% faster":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"ManaLeechRate",
+        "type":"INC",
+        "value":750
+      }]],
   "Leech from Critical Hits is instant":[[{
         "flags":0,
         "keywordFlags":0,
@@ -73821,14 +74047,14 @@
         "value":true
       }]],
   "Leeches 0.1% of Physical Damage as Life":[[{
-        "flags":0,
+        "flags":1,
         "keywordFlags":0,
         "name":"PhysicalDamageLifeLeech",
         "type":"BASE",
         "value":0.1
       }]],
   "Leeches 1% of Physical Damage as Life":[[{
-        "flags":0,
+        "flags":1,
         "keywordFlags":0,
         "name":"PhysicalDamageLifeLeech",
         "type":"BASE",
@@ -73836,77 +74062,77 @@
       }]],
   "Leeches 1% of maximum Life when you Cast a Spell":[null,"Leeches 1% of maximum Life when you Cast a Spell "],
   "Leeches 10% of Physical Damage as Life":[[{
-        "flags":0,
+        "flags":1,
         "keywordFlags":0,
         "name":"PhysicalDamageLifeLeech",
         "type":"BASE",
         "value":10
       }]],
   "Leeches 15% of Physical Damage as Life":[[{
-        "flags":0,
+        "flags":1,
         "keywordFlags":0,
         "name":"PhysicalDamageLifeLeech",
         "type":"BASE",
         "value":15
       }]],
   "Leeches 2% of Physical Damage as Life":[[{
-        "flags":0,
+        "flags":1,
         "keywordFlags":0,
         "name":"PhysicalDamageLifeLeech",
         "type":"BASE",
         "value":2
       }]],
   "Leeches 20% of Physical Damage as Life":[[{
-        "flags":0,
+        "flags":1,
         "keywordFlags":0,
         "name":"PhysicalDamageLifeLeech",
         "type":"BASE",
         "value":20
       }]],
   "Leeches 4% of Physical Damage as Mana":[[{
-        "flags":0,
+        "flags":1,
         "keywordFlags":0,
         "name":"PhysicalDamageManaLeech",
         "type":"BASE",
         "value":4
       }]],
   "Leeches 5.5% of Physical Damage as Mana":[[{
-        "flags":0,
+        "flags":1,
         "keywordFlags":0,
         "name":"PhysicalDamageManaLeech",
         "type":"BASE",
         "value":5.5
       }]],
   "Leeches 6% of Physical Damage as Life":[[{
-        "flags":0,
+        "flags":1,
         "keywordFlags":0,
         "name":"PhysicalDamageLifeLeech",
         "type":"BASE",
         "value":6
       }]],
   "Leeches 6.5% of Physical Damage as Life":[[{
-        "flags":0,
+        "flags":1,
         "keywordFlags":0,
         "name":"PhysicalDamageLifeLeech",
         "type":"BASE",
         "value":6.5
       }]],
   "Leeches 7% of Physical Damage as Mana":[[{
-        "flags":0,
+        "flags":1,
         "keywordFlags":0,
         "name":"PhysicalDamageManaLeech",
         "type":"BASE",
         "value":7
       }]],
   "Leeches 7.5% of Physical Damage as Life":[[{
-        "flags":0,
+        "flags":1,
         "keywordFlags":0,
         "name":"PhysicalDamageLifeLeech",
         "type":"BASE",
         "value":7.5
       }]],
   "Leeches 8% of Physical Damage as Life":[[{
-        "flags":0,
+        "flags":1,
         "keywordFlags":0,
         "name":"PhysicalDamageLifeLeech",
         "type":"BASE",
@@ -74307,11 +74533,23 @@
         "type":"FLAG",
         "value":true
       }]],
-  "Life Recharges":[null,"Life Recharges "],
+  "Life Recharges":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"EnergyShieldRechargeAppliesToLife",
+        "type":"FLAG",
+        "value":true
+      }]],
   "Life Recharges instead of Energy Shield":[[{
         "flags":0,
         "keywordFlags":0,
         "name":"EnergyShieldRechargeAppliesToLife",
+        "type":"FLAG",
+        "value":true
+      },{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"NoEnergyShieldRecharge",
         "type":"FLAG",
         "value":true
       }]],
@@ -74821,21 +75059,146 @@
   "Melee Hits have 10% chance to Fortify":[null,"Melee Hits have 10% chance to Fortify "],
   "Melee Hits which Stun Fortify":[null,"Melee Hits which Stun Fortify "],
   "Mercury Footprints":[null,"Mercury Footprints "],
-  "Meta Skills gain 0% reduced Energy":[null,"Meta Skills gain 0% reduced Energy "],
-  "Meta Skills gain 13% increased Energy":[null,"Meta Skills gain 13% increased Energy "],
-  "Meta Skills gain 15% increased Energy":[null,"Meta Skills gain 15% increased Energy "],
-  "Meta Skills gain 16% increased Energy":[null,"Meta Skills gain 16% increased Energy "],
-  "Meta Skills gain 16% increased Energy 2% increased Cast Speed per 20 Spirit":[null,"Meta Skills gain 16% increased Energy 2% increased Cast Speed per 20 Spirit "],
-  "Meta Skills gain 20% increased Energy":[null,"Meta Skills gain 20% increased Energy "],
-  "Meta Skills gain 25% increased Energy":[null,"Meta Skills gain 25% increased Energy "],
-  "Meta Skills gain 25% increased Energy if you've dealt a Critical Hit Recently":[null,"Meta Skills gain 25% increased Energy if you've dealt a Critical Hit Recently "],
-  "Meta Skills gain 25% increased Energy while on Full Mana":[null,"Meta Skills gain 25% increased Energy while on Full Mana "],
-  "Meta Skills gain 35% more Energy":[null,"Meta Skills gain 35% more Energy "],
-  "Meta Skills gain 35% more Energy Meta Skills have 50% increased Reservation Efficiency":[null,"Meta Skills gain 35% more Energy Meta Skills have 50% increased Reservation Efficiency "],
-  "Meta Skills gain 4% increased Energy":[null,"Meta Skills gain 4% increased Energy "],
-  "Meta Skills gain 4% increased Energy 5% increased Critical Hit Chance":[null,"Meta Skills gain 4% increased Energy 5% increased Critical Hit Chance "],
-  "Meta Skills gain 6% increased Energy":[null,"Meta Skills gain 6% increased Energy "],
-  "Meta Skills gain 8% increased Energy":[null,"Meta Skills gain 8% increased Energy "],
+  "Meta Skills gain 0% reduced Energy":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"EnergyGenerated",
+        "type":"INC",
+        "value":0,
+        "1":{
+          "skillType":122,
+          "type":"SkillType"
+        }
+      }]],
+  "Meta Skills gain 13% increased Energy":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"EnergyGenerated",
+        "type":"INC",
+        "value":13,
+        "1":{
+          "skillType":122,
+          "type":"SkillType"
+        }
+      }]],
+  "Meta Skills gain 15% increased Energy":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"EnergyGenerated",
+        "type":"INC",
+        "value":15,
+        "1":{
+          "skillType":122,
+          "type":"SkillType"
+        }
+      }]],
+  "Meta Skills gain 16% increased Energy":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"EnergyGenerated",
+        "type":"INC",
+        "value":16,
+        "1":{
+          "skillType":122,
+          "type":"SkillType"
+        }
+      }]],
+  "Meta Skills gain 20% increased Energy":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"EnergyGenerated",
+        "type":"INC",
+        "value":20,
+        "1":{
+          "skillType":122,
+          "type":"SkillType"
+        }
+      }]],
+  "Meta Skills gain 25% increased Energy":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"EnergyGenerated",
+        "type":"INC",
+        "value":25,
+        "1":{
+          "skillType":122,
+          "type":"SkillType"
+        }
+      }]],
+  "Meta Skills gain 25% increased Energy if you've dealt a Critical Hit Recently":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"EnergyGenerated",
+        "type":"INC",
+        "value":25,
+        "1":{
+          "skillType":122,
+          "type":"SkillType"
+        },
+        "2":{
+          "type":"Condition",
+          "var":"CritRecently"
+        }
+      }]],
+  "Meta Skills gain 25% increased Energy while on Full Mana":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"EnergyGenerated",
+        "type":"INC",
+        "value":25,
+        "1":{
+          "skillType":122,
+          "type":"SkillType"
+        },
+        "2":{
+          "type":"Condition",
+          "var":"FullMana"
+        }
+      }]],
+  "Meta Skills gain 35% more Energy":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"EnergyGenerated",
+        "type":"MORE",
+        "value":35,
+        "1":{
+          "skillType":122,
+          "type":"SkillType"
+        }
+      }]],
+  "Meta Skills gain 4% increased Energy":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"EnergyGenerated",
+        "type":"INC",
+        "value":4,
+        "1":{
+          "skillType":122,
+          "type":"SkillType"
+        }
+      }]],
+  "Meta Skills gain 6% increased Energy":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"EnergyGenerated",
+        "type":"INC",
+        "value":6,
+        "1":{
+          "skillType":122,
+          "type":"SkillType"
+        }
+      }]],
+  "Meta Skills gain 8% increased Energy":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"EnergyGenerated",
+        "type":"INC",
+        "value":8,
+        "1":{
+          "skillType":122,
+          "type":"SkillType"
+        }
+      }]],
   "Meta Skills gain 8% increased Energy for each Critical Hit you've dealt with Spells Recently":[null,"Meta Skills gain 8% increased Energy for each Critical Hit you've dealt with Spells Recently "],
   "Meta Skills have 20% increased Reservation Efficiency":[[{
         "flags":0,
@@ -76741,7 +77104,21 @@
           }
         }
       }]],
-  "Minions have 40% increased Magnitude of Damaging Ailments":[[]," Magnitude of Damaging Ailments "],
+  "Minions have 40% increased Magnitude of Damaging Ailments":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"MinionModifier",
+        "type":"LIST",
+        "value":{
+          "mod":{
+            "flags":0,
+            "keywordFlags":14680064,
+            "name":"AilmentMagnitude",
+            "type":"INC",
+            "value":40
+          }
+        }
+      }]],
   "Minions have 40% increased maximum Life":[[{
         "flags":0,
         "keywordFlags":0,
@@ -77530,8 +77907,17 @@
         "type":"FLAG",
         "value":true
       }]],
-  "No Inherent loss of Rage during effect":[null,"No Inherent loss of Rage during effect "],
-  "No Inherent loss of Rage during effect 50% increased Duration":[null,"No Inherent loss of Rage during effect 50% increased Duration "],
+  "No Inherent loss of Rage during effect":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"InherentRageLossIsPrevented",
+        "type":"FLAG",
+        "value":true,
+        "1":{
+          "type":"Condition",
+          "var":"UsingFlask"
+        }
+      }]],
   "No Movement Speed Penalty while Shield is Raised":[[{
         "flags":0,
         "keywordFlags":0,
@@ -78620,6 +79006,25 @@
           "value":true
         }
       }]],
+  "Passives in radius of Trarthan Ingenuity can be Allocated without being connected to your tree":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"JewelData",
+        "type":"LIST",
+        "value":{
+          "key":"fromNothingKeystone",
+          "value":"trarthan ingenuity"
+        }
+      },{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"FromNothingKeystones",
+        "type":"LIST",
+        "value":{
+          "key":"trarthan ingenuity",
+          "value":true
+        }
+      }]],
   "Passives in radius of Trusted Kinship can be Allocated without being connected to your tree":[[{
         "flags":0,
         "keywordFlags":0,
@@ -79512,13 +79917,6 @@
         "type":"BASE",
         "value":50
       }]," for an additional  when Forking "],
-  "Projectiles have 50% chance for an additional Projectile when Forking 100% increased Attack Speed":[[{
-        "flags":1024,
-        "keywordFlags":0,
-        "name":"ProjectileCount",
-        "type":"BASE",
-        "value":50
-      }]," for an additional  when Forking 100% increased Attack Speed "],
   "Projectiles have 50% chance for an additional Projectile when Forking 25% increased Critical Damage Bonus":[[{
         "flags":1024,
         "keywordFlags":0,
@@ -79873,6 +80271,13 @@
   "Recover 208 Life when Used":[null,"Recover 208 Life when Used "],
   "Recover 25 Life when you Ignite an Enemy":[null,"Recover 25 Life when you Ignite an Enemy "],
   "Recover 25 Life when your Trap is triggered by an Enemy":[null,"Recover 25 Life when your Trap is triggered by an Enemy "],
+  "Recover 25 Runic Ward when you Block":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"WardOnBlock",
+        "type":"BASE",
+        "value":25
+      }]],
   "Recover 25% of Missing Life before being Hit by an Enemy":[null,"Recover 25% of Missing Life before being Hit by an Enemy "],
   "Recover 258 Life when Used":[null,"Recover 258 Life when Used "],
   "Recover 265 Mana when Used":[null,"Recover 265 Mana when Used "],
@@ -81002,6 +81407,7 @@
   "Rogue Perks are doubled":[[],"Rogue Perks are d "],
   "Rolls only the minimum or maximum Damage value for each Damage Type":[null,"Rolls only the minimum or maximum Damage value for each Damage Type "],
   "Runic Ward recovery can Overflow maximum Runic Ward":[null,"Runic Ward recovery can Overflow maximum Runic Ward "],
+  "Runic Ward recovery can Overflow maximum Runic Ward Flasks gain 1 charges per Second":[null,"Runic Ward recovery can Overflow maximum Runic Ward Flasks gain 1 charges per Second "],
   "Sacrifice 10% of maximum Life to gain that much Energy Shield when you Cast a Spell":[[{
         "flags":2,
         "keywordFlags":0,
@@ -81305,6 +81711,18 @@
         "type":"BASE",
         "value":50
       }]],
+  "Skills Gain 6% of damage as Extra Lightning damage per 50 Runic Ward Cost":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"DamageGainAsLightning",
+        "type":"BASE",
+        "value":6,
+        "1":{
+          "div":50,
+          "stat":"WardCost",
+          "type":"PerStat"
+        }
+      }]],
   "Skills can build and retain Combo regardless of Weapon Set":[null,"Skills can build and retain Combo regardless of Weapon Set "],
   "Skills can build and retain Combo regardless of Weapon Set Gain Combo from all Attack Hits":[null,"Skills can build and retain Combo regardless of Weapon Set Gain Combo from all Attack Hits "],
   "Skills deal 13% more Damage for each Warcry Empowering them":[[{
@@ -81356,9 +81774,36 @@
         "type":"BASE",
         "value":1
       }]],
-  "Skills from Corrupted Gems have 20% increased Cost Efficiency during any Flask Effect":[null,"Skills from Corrupted Gems have 20% increased Cost Efficiency during any Flask Effect "],
-  "Skills from Corrupted Gems have 25% increased Cost Efficiency during any Flask Effect":[null,"Skills from Corrupted Gems have 25% increased Cost Efficiency during any Flask Effect "],
-  "Skills from Corrupted Gems have 25% increased Cost Efficiency during any Flask Effect Corrupted Blood cannot be inflicted on you":[null,"Skills from Corrupted Gems have 25% increased Cost Efficiency during any Flask Effect Corrupted Blood cannot be inflicted on you "],
+  "Skills from Corrupted Gems have 20% increased Cost Efficiency during any Flask Effect":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"CostEfficiency",
+        "type":"INC",
+        "value":20,
+        "1":{
+          "type":"Condition",
+          "var":"GemCorrupted"
+        },
+        "2":{
+          "type":"Condition",
+          "var":"UsingFlask"
+        }
+      }]],
+  "Skills from Corrupted Gems have 25% increased Cost Efficiency during any Flask Effect":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"CostEfficiency",
+        "type":"INC",
+        "value":25,
+        "1":{
+          "type":"Condition",
+          "var":"GemCorrupted"
+        },
+        "2":{
+          "type":"Condition",
+          "var":"UsingFlask"
+        }
+      }]],
   "Skills from Corrupted Gems have 50% of Mana Costs Converted to Life Costs":[[{
         "flags":0,
         "keywordFlags":0,
@@ -81525,6 +81970,7 @@
   "Skills which create Fissures have a 28% chance to create an additional Fissure":[null,"Skills which create Fissures have a 28% chance to create an additional Fissure "],
   "Skills which create Fissures have a 30% chance to create an additional Fissure":[null,"Skills which create Fissures have a 30% chance to create an additional Fissure "],
   "Skills which create Fissures have a 50% chance to create an additional Fissure":[null,"Skills which create Fissures have a 50% chance to create an additional Fissure "],
+  "Skills which create Fissures have a 50% chance to create an additional Fissure 300% increased Freeze Buildup":[null,"Skills which create Fissures have a 50% chance to create an additional Fissure 300% increased Freeze Buildup "],
   "Skills which require Glory generate 4 Glory every 2 seconds":[null,"Skills which require Glory generate 4 Glory every 2 seconds "],
   "Skills which require Glory generate 5 Glory every 2 seconds":[null,"Skills which require Glory generate 5 Glory every 2 seconds "],
   "Skills which require Glory generate 5 Glory every 2 seconds Enemies in your Presence have Exposure":[null,"Skills which require Glory generate 5 Glory every 2 seconds Enemies in your Presence have Exposure "],
@@ -82919,106 +83365,181 @@
         "type":"BASE",
         "value":25
       }]],
+  "Trarthan Ingenuity":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"Keystone",
+        "type":"LIST",
+        "value":"Trarthan Ingenuity"
+      },{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"Condition:HaveTrarthanIngenuity",
+        "type":"FLAG",
+        "value":true
+      }]],
   "Trigger Ancestral Spirits when you Summon a Totem":[[]],
-  "Trigger Decompose every 1.2 metres travelled":[null,"Trigger Decompose every 1.2 metres travelled "],
+  "Trigger Decompose every 1.2 metres travelled":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"ExtraSkillVariant",
+        "type":"LIST",
+        "value":{
+          "skillId":"CorpseCloudPlayer",
+          "variantId":"CorpsewadeCorpseCloudPlayer"
+        }
+      }]],
   "Trigger Detonation on Hit":[null,"Trigger Detonation on Hit "],
-  "Trigger Elemental Expression on Melee Critical Hit":[null,"Trigger Elemental Expression on Melee Critical Hit "],
-  "Trigger Elemental Expression on Melee Critical Hit Grants Skill: Elemental Expression":[null,"Trigger Elemental Expression on Melee Critical Hit Grants Skill: Elemental Expression "],
-  "Trigger Elemental Storm on Critical Hit with Spells":[null,"Trigger Elemental Storm on Critical Hit with Spells "],
-  "Trigger Elemental Storm on Critical Hit with Spells Grants Skill: Elemental Storm":[null,"Trigger Elemental Storm on Critical Hit with Spells Grants Skill: Elemental Storm "],
-  "Trigger Ember Fusillade Skill on casting a Spell":[null,"Trigger Ember Fusillade Skill on casting a Spell "],
-  "Trigger Level 1 Create Lesser Shrine when you Kill an Enemy":[[]],
-  "Trigger Level 1 Fire Burst on Kill":[[]],
-  "Trigger Level 1 Intimidating Cry on Hit":[[]],
-  "Trigger Level 10 Summon Spectral Wolf on Kill":[[]],
-  "Trigger Level 10 Void Gaze when you use a Skill":[[]],
-  "Trigger Level 12 Lightning Bolt when you deal a Critical Hit":[[{
+  "Trigger Elemental Expression on Melee Critical Hit":[[{
         "flags":0,
         "keywordFlags":0,
-        "name":"ExtraSkill",
+        "name":"ExtraSkillMod",
         "type":"LIST",
         "value":{
-          "level":12,
-          "skillId":"UniqueBreachLightningBoltPlayer",
-          "triggered":true
-        }
-      }]],
-  "Trigger Level 15 Lightning Warp on Hit with this Weapon":[[{
-        "flags":0,
-        "keywordFlags":0,
-        "name":"ExtraSkill",
-        "type":"LIST",
-        "value":{
-          "level":15,
-          "skillId":"LightningWarpPlayer",
-          "triggered":true
-        }
-      }]],
-  "Trigger Level 20 Bone Nova when you Hit a Bleeding Enemy":[[]],
-  "Trigger Level 20 Darktongue's Kiss when you Cast a Curse Spell":[null,"Trigger Level 20 Darktongue's Kiss when you Cast a Curse Spell "],
-  "Trigger Level 20 Death Aura when Equipped":[[]],
-  "Trigger Level 20 Fog of War when your Trap is triggered":[[]],
-  "Trigger Level 20 Glimpse of Eternity when Hit":[[]],
-  "Trigger Level 20 Icicle Burst when you Hit a Frozen Enemy":[[]],
-  "Trigger Level 20 Shade Form when Hit":[[]],
-  "Trigger Level 20 Spirit Burst when you Use a Skill while you have a Spirit Charge":[[]],
-  "Trigger Level 20 Storm Cascade when you Attack":[[]],
-  "Trigger Level 20 Twister when you gain Avian's Might or Avian's Flight":[[{
-        "flags":0,
-        "keywordFlags":0,
-        "name":"ExtraSkill",
-        "type":"LIST",
-        "value":{
-          "level":20,
-          "skillId":"TwisterPlayer",
-          "triggered":true
-        }
-      }]],
-  "Trigger Level 30 Lightning Bolt when you deal a Critical Hit":[[{
-        "flags":0,
-        "keywordFlags":0,
-        "name":"ExtraSkill",
-        "type":"LIST",
-        "value":{
-          "level":30,
-          "skillId":"UniqueBreachLightningBoltPlayer",
-          "triggered":true
-        }
-      }]],
-  "Trigger Lightning Bolt Skill on Critical Hit":[null,"Trigger Lightning Bolt Skill on Critical Hit "],
-  "Trigger Socketed Curse Spell when you Cast a Curse Spell, with a 0.25 second Cooldown":[[{
-        "flags":0,
-        "keywordFlags":0,
-        "name":"ExtraSupport",
-        "type":"LIST",
-        "value":{
-          "level":1,
-          "skillId":"SupportUniqueCastCurseOnCurse"
+          "mod":{
+            "flags":0,
+            "keywordFlags":0,
+            "name":"SkillData",
+            "type":"LIST",
+            "value":{
+              "key":"triggered",
+              "value":true
+            }
+          }
         },
         "1":{
-          "slotName":"{SlotName}",
-          "type":"SocketedIn"
+          "skillId":"ElementalExpressionTriggeredPlayer",
+          "type":"SkillId"
+        }
+      },{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"ExtraSkillMod",
+        "type":"LIST",
+        "value":{
+          "mod":{
+            "flags":0,
+            "keywordFlags":0,
+            "name":"SkillData",
+            "type":"LIST",
+            "value":{
+              "key":"triggerOnCrit",
+              "value":true
+            }
+          }
+        },
+        "1":{
+          "skillId":"ElementalExpressionTriggeredPlayer",
+          "type":"SkillId"
         }
       }]],
+  "Trigger Elemental Storm on Critical Hit with Spells":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"ExtraSkillMod",
+        "type":"LIST",
+        "value":{
+          "mod":{
+            "flags":0,
+            "keywordFlags":0,
+            "name":"SkillData",
+            "type":"LIST",
+            "value":{
+              "key":"triggered",
+              "value":true
+            }
+          }
+        },
+        "1":{
+          "skillId":"ElementalStormPlayer",
+          "type":"SkillId"
+        }
+      },{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"ExtraSkillMod",
+        "type":"LIST",
+        "value":{
+          "mod":{
+            "flags":0,
+            "keywordFlags":0,
+            "name":"SkillData",
+            "type":"LIST",
+            "value":{
+              "key":"triggerOnCrit",
+              "value":true
+            }
+          }
+        },
+        "1":{
+          "skillId":"ElementalStormPlayer",
+          "type":"SkillId"
+        }
+      }]],
+  "Trigger Ember Fusillade Skill on casting a Spell":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"ExtraSkillVariant",
+        "type":"LIST",
+        "value":{
+          "skillId":"EmberFusilladePlayer",
+          "variantId":"UniqueDuskVigilTriggeredBlazingClusterPlayer"
+        }
+      }]],
+  "Trigger Level 1 Create Lesser Shrine when you Kill an Enemy":[null,"Trigger Level 1 Create Lesser Shrine when you Kill an Enemy "],
+  "Trigger Level 1 Fire Burst on Kill":[null,"Trigger Level 1 Fire Burst on Kill "],
+  "Trigger Level 1 Intimidating Cry on Hit":[null,"Trigger Level 1 Intimidating Cry on Hit "],
+  "Trigger Level 10 Summon Spectral Wolf on Kill":[null,"Trigger Level 10 Summon Spectral Wolf on Kill "],
+  "Trigger Level 10 Void Gaze when you use a Skill":[null,"Trigger Level 10 Void Gaze when you use a Skill "],
+  "Trigger Level 12 Lightning Bolt when you deal a Critical Hit":[null,"Trigger Level 12 Lightning Bolt when you deal a Critical Hit "],
+  "Trigger Level 15 Lightning Warp on Hit with this Weapon":[null,"Trigger Level 15 Lightning Warp on Hit with this Weapon "],
+  "Trigger Level 20 Bone Nova when you Hit a Bleeding Enemy":[null,"Trigger Level 20 Bone Nova when you Hit a Bleeding Enemy "],
+  "Trigger Level 20 Darktongue's Kiss when you Cast a Curse Spell":[null,"Trigger Level 20 Darktongue's Kiss when you Cast a Curse Spell "],
+  "Trigger Level 20 Death Aura when Equipped":[null,"Trigger Level 20 Death Aura when Equipped "],
+  "Trigger Level 20 Fog of War when your Trap is triggered":[null,"Trigger Level 20 Fog of War when your Trap is triggered "],
+  "Trigger Level 20 Glimpse of Eternity when Hit":[null,"Trigger Level 20 Glimpse of Eternity when Hit "],
+  "Trigger Level 20 Icicle Burst when you Hit a Frozen Enemy":[null,"Trigger Level 20 Icicle Burst when you Hit a Frozen Enemy "],
+  "Trigger Level 20 Shade Form when Hit":[null,"Trigger Level 20 Shade Form when Hit "],
+  "Trigger Level 20 Spirit Burst when you Use a Skill while you have a Spirit Charge":[null,"Trigger Level 20 Spirit Burst when you Use a Skill while you have a Spirit Charge "],
+  "Trigger Level 20 Storm Cascade when you Attack":[null,"Trigger Level 20 Storm Cascade when you Attack "],
+  "Trigger Level 20 Twister when you gain Avian's Might or Avian's Flight":[null,"Trigger Level 20 Twister when you gain Avian's Might or Avian's Flight "],
+  "Trigger Level 30 Lightning Bolt when you deal a Critical Hit":[null,"Trigger Level 30 Lightning Bolt when you deal a Critical Hit "],
+  "Trigger Lightning Bolt Skill on Critical Hit":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"ExtraSkillVariant",
+        "type":"LIST",
+        "value":{
+          "skillId":"LightningBoltPlayer",
+          "variantId":"UniqueBreachLightningBoltPlayer"
+        }
+      }]],
+  "Trigger Socketed Curse Spell when you Cast a Curse Spell, with a 0.25 second Cooldown":[null,"Trigger Socketed Curse Spell when you Cast a Curse Spell, with a 0.25 second Cooldown "],
   "Trigger Socketed Minion Spells on Kill with this Weapon Minion Spells Triggered by this Item have a 0.25 second Cooldown with 5 Uses":[null,"Trigger Socketed Minion Spells on Kill with this Weapon Minion Spells Triggered by this Item have a 0.25 second Cooldown with 5 Uses "],
-  "Trigger Spark Skill on killing a Shocked Enemy":[null,"Trigger Spark Skill on killing a Shocked Enemy "],
+  "Trigger Spark Skill on killing a Shocked Enemy":[[{
+        "flags":0,
+        "keywordFlags":0,
+        "name":"ExtraSkillVariant",
+        "type":"LIST",
+        "value":{
+          "skillId":"SparkPlayer",
+          "variantId":"UniqueEarthboundTriggeredSparkPlayer"
+        }
+      }]],
   "Trigger a Socketed Bow Skill when you Attack with a Bow, with a 1 second Cooldown":[null,"Trigger a Socketed Bow Skill when you Attack with a Bow, with a 1 second Cooldown "],
   "Trigger a Socketed Bow Skill when you Cast a Spell while wielding a Bow, with a 1 second Cooldown":[null,"Trigger a Socketed Bow Skill when you Cast a Spell while wielding a Bow, with a 1 second Cooldown "],
-  "Trigger a Socketed Cold Spell on Melee Critical Hit, with a 0.25 second Cooldown":[[{
+  "Trigger a Socketed Cold Spell on Melee Critical Hit, with a 0.25 second Cooldown":[null,"Trigger a Socketed Cold Spell on Melee Critical Hit, with a 0.25 second Cooldown "],
+  "Trigger skills refund half of Energy spent":[[{
         "flags":0,
         "keywordFlags":0,
-        "name":"ExtraSupport",
-        "type":"LIST",
-        "value":{
-          "level":1,
-          "skillId":"SupportUniqueCosprisMaliceColdSpellsCastOnMeleeCriticalStrike"
-        },
+        "name":"EnergyRefundChance",
+        "type":"BASE",
+        "value":100,
         "1":{
-          "slotName":"{SlotName}",
-          "type":"SocketedIn"
+          "skillType":32,
+          "type":"SkillType"
         }
       }]],
-  "Trigger skills refund half of Energy spent":[null,"Trigger skills refund half of Energy spent "],
   "Triggered Spells deal 14% increased Spell Damage":[[{
         "flags":2,
         "keywordFlags":131072,
@@ -83064,14 +83585,14 @@
         }
       }]],
   "Triggers Gas Cloud on Hit":[null,"Triggers Gas Cloud on Hit "],
-  "Triggers Level 15 Manifest Dancing Dervishes on Rampage":[[]],
-  "Triggers Level 20 Cold Aegis when Equipped":[[]],
-  "Triggers Level 20 Death Walk when Equipped":[[]],
-  "Triggers Level 20 Elemental Aegis when Equipped":[[]],
-  "Triggers Level 20 Fire Aegis when Equipped":[[]],
-  "Triggers Level 20 Lightning Aegis when Equipped":[[]],
-  "Triggers Level 20 Physical Aegis when Equipped":[[]],
-  "Triggers Level 7 Abberath's Fury when Equipped":[[]],
+  "Triggers Level 15 Manifest Dancing Dervishes on Rampage":[null,"Triggers Level 15 Manifest Dancing Dervishes on Rampage "],
+  "Triggers Level 20 Cold Aegis when Equipped":[null,"Triggers Level 20 Cold Aegis when Equipped "],
+  "Triggers Level 20 Death Walk when Equipped":[null,"Triggers Level 20 Death Walk when Equipped "],
+  "Triggers Level 20 Elemental Aegis when Equipped":[null,"Triggers Level 20 Elemental Aegis when Equipped "],
+  "Triggers Level 20 Fire Aegis when Equipped":[null,"Triggers Level 20 Fire Aegis when Equipped "],
+  "Triggers Level 20 Lightning Aegis when Equipped":[null,"Triggers Level 20 Lightning Aegis when Equipped "],
+  "Triggers Level 20 Physical Aegis when Equipped":[null,"Triggers Level 20 Physical Aegis when Equipped "],
+  "Triggers Level 7 Abberath's Fury when Equipped":[null,"Triggers Level 7 Abberath's Fury when Equipped "],
   "Triple Attribute requirements of Martial Weapons":[[{
         "flags":0,
         "keywordFlags":0,
@@ -84830,27 +85351,25 @@
         "type":"FLAG",
         "value":1
       }]],
-  "Your Totem Limit is doubled":[[],"Your  Limit  "],
-  "Your Totem Limit is doubled No Charge requirement for placing Totems":[[],"Your  Limit  No Charge requirement for placing Totems "],
-  "Your Totem Limit is doubled No Charge requirement for placing Totems Totems reserve 75 Spirit each":[[{
+  "Your Totem Limit is doubled":[[{
         "flags":0,
-        "keywordFlags":16384,
-        "name":"Spirit",
+        "keywordFlags":0,
+        "name":"ActiveTotemLimit",
         "type":"MORE",
         "value":100,
         "1":{
           "globalLimit":100,
-          "globalLimitKey":"SpiritDoubledLimit",
+          "globalLimitKey":"ActiveTotemLimitDoubledLimit",
           "type":"Multiplier",
-          "var":"SpiritDoubled"
+          "var":"ActiveTotemLimitDoubled"
         }
       },{
         "flags":0,
-        "keywordFlags":16384,
-        "name":"Multiplier:SpiritDoubled",
+        "keywordFlags":0,
+        "name":"Multiplier:ActiveTotemLimitDoubled",
         "type":"OVERRIDE",
         "value":1
-      }],"Your  Limit  No Charge requirement for placing Totems Totems reserve 75  each "],
+      }]],
   "Your base Energy Shield Recharge Delay is 10 seconds":[[{
         "flags":0,
         "keywordFlags":0,
